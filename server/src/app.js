@@ -7,6 +7,8 @@ import errorMiddleware from './middleware/errorMiddleware.js';
 import authRouter from './routes/auth.routes.js';
 import productRouter from './routes/product.routes.js'
 import testRouter from './routes/test.js';
+import orderRoutes from "./routes/order.routes.js";
+
 
 const app = express();
 
@@ -43,6 +45,7 @@ app.get("/api/test-db", async (req, res) => {
 app.use('/api/auth', authRouter);
 app.use('/api/test', testRouter);
 app.use('/api/products', productRouter);
+app.use("/api/orders", orderRoutes);
 
 // Error Middleware
 

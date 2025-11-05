@@ -1,73 +1,33 @@
-import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom"
-import { Button } from "@/components/ui/button"
-import NavbarCustomer from "./components/NavbarCustomer"
-import NavbarFarmer from "./components/NavbarFarmer"
-import NavbarAdmin from "./components/NavbarAdmin"
-import Footer from "./components/Footer"
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import SignUp from "./pages/SignUp";
+import SignIn from "./pages/SignIn";
+import DashboardFarmer from "./pages/DashboardFarmer";
+import Navbar from "./components/Navbar";
+import SignUpCustomer from "./pages/SignUpCustoner";
+import SignInCustomer from "./pages/SignInCustomer";
+import DashboardCustomer from "./pages/DashboardCustomer";
 
 function App() {
   return (
     <Router>
-      <Routes>
-        {/* Home Page */}
-        <Route
-          path="/"
-          element={
-            <div className="flex flex-col items-center justify-center min-h-screen gap-6">
-              <h1 className="text-3xl font-bold">AgriTrade Portal</h1>
-              <div className="flex gap-4">
-                <Link to="/farmer"><Button>Farmer</Button></Link>
-                <Link to="/customer"><Button>Customer</Button></Link>
-                <Link to="/admin"><Button>Admin</Button></Link>
-              </div>
-            </div>
-          }
-        />
+      <div className="flex flex-col min-h-screen">
+        <Navbar />
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/signup" element={<SignUp />} />
+            <Route path="/signin" element={<SignIn />} />
+            <Route path="/farmer/dashboard" element={<DashboardFarmer />} />
+            <Route path="/customer/dashboard" element={<DashboardCustomer />} />
+            <Route path="/customer/signup" element={<SignUpCustomer />} />
+          <Route path="/customer/signin" element={<SignInCustomer />} />
 
-        {/* Farmer Page */}
-        <Route
-          path="/farmer"
-          element={
-            <div className="flex flex-col min-h-screen">
-              <NavbarFarmer />
-              <main className="flex-1 flex items-center justify-center">
-                <h2 className="text-xl font-semibold">Farmer Dashboard</h2>
-              </main>
-              <Footer />
-            </div>
-          }
-        />
-
-        {/* Customer Page */}
-        <Route
-          path="/customer"
-          element={
-            <div className="flex flex-col min-h-screen">
-              <NavbarCustomer />
-              <main className="flex-1 flex items-center justify-center">
-                <h2 className="text-xl font-semibold">Customer Dashboard</h2>
-              </main>
-              <Footer />
-            </div>
-          }
-        />
-
-        {/* Admin Page */}
-        <Route
-          path="/admin"
-          element={
-            <div className="flex flex-col min-h-screen">
-              <NavbarAdmin />
-              <main className="flex-1 flex items-center justify-center">
-                <h2 className="text-xl font-semibold">Admin Dashboard</h2>
-              </main>
-              <Footer />
-            </div>
-          }
-        />
-      </Routes>
+          </Routes>
+        </main>
+      </div>
     </Router>
-  )
+  );
 }
 
-export default App
+export default App;
